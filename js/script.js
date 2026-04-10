@@ -19,6 +19,9 @@ function updateThemeButton() {
   themeToggle.textContent = body.classList.contains('dark') ? 'Disable Dark Mode' : 'Enable Dark Mode';
 }
 
+const contactForm = document.getElementById('contactForm');
+const formSuccess = document.getElementById('formSuccess');
+
 function loadTheme() {
   if (localStorage.getItem('theme') === 'dark') {
     body.classList.add('dark');
@@ -35,5 +38,16 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
   updateThemeButton();
 });
+
+if (contactForm) {
+  contactForm.addEventListener('submit', event => {
+    event.preventDefault();
+    formSuccess.classList.remove('hidden');
+    contactForm.reset();
+    setTimeout(() => {
+      formSuccess.classList.add('hidden');
+    }, 5000);
+  });
+}
 
 loadTheme();
